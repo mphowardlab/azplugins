@@ -22,7 +22,7 @@ namespace md
     {
 namespace kernel
     {
-template __attribute__((visibility("default"))) hipError_t
+template __attribute__((visibility("default"))) cudaError_t
 gpu_compute_bond_forces<hoomd::azplugins::detail::EVALUATOR_CLASS, 2>(
     const kernel::bond_args_t<2>& bond_args,
     const typename hoomd::azplugins::detail::EVALUATOR_CLASS::param_type* d_params,

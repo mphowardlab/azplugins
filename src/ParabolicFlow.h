@@ -10,17 +10,17 @@
 #ifndef AZPLUGINS_PARABOLIC_FLOW_H_
 #define AZPLUGINS_PARABOLIC_FLOW_H_
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
 #include <pybind11/pybind11.h>
 #endif
 
 #include "hoomd/HOOMDMath.h"
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
 #define HOSTDEVICE __host__ __device__
 #else
 #define HOSTDEVICE
-#endif // __HIPCC__
+#endif // __NVCC__
 
 #ifndef PYBIND11_EXPORT
 #define PYBIND11_EXPORT __attribute__((visibility("default")))

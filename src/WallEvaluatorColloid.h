@@ -13,7 +13,7 @@
 
 #include "PairEvaluator.h"
 
-#ifdef __HIPCC__
+#ifdef __NVCC__
 #define DEVICE __device__
 #else
 #define DEVICE
@@ -28,7 +28,7 @@ namespace detail
 //! Define the parameter type used by this wall potential evaluator
 struct WallParametersColloid : public PairParameters
     {
-#ifndef __HIPCC__
+#ifndef __NVCC__
     WallParametersColloid() : c_1(0), c_2(0), a(0) { }
 
     WallParametersColloid(pybind11::dict v, bool managed = false)
@@ -53,7 +53,7 @@ struct WallParametersColloid : public PairParameters
         v["sigma"] = pow(sigma_6, 1. / 6.);
         return v;
         }
-#endif // __HIPCC__
+#endif // __NVCC__
 
     Scalar c_1; //!< First coefficient
     Scalar c_2; //!< Second coefficient
@@ -185,7 +185,7 @@ class WallEvaluatorColloid : public PairEvaluator
             return false;
         }
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
     //! Return the name of this potential
     static std::string getName()
         {

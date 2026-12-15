@@ -5,13 +5,13 @@
 #ifndef AZPLUGINS_BOND_EVALUATOR_DOUBLE_WELL_H_
 #define AZPLUGINS_BOND_EVALUATOR_DOUBLE_WELL_H_
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
 #include <string>
 #endif
 
 #include "BondEvaluator.h"
 
-#ifdef __HIPCC__
+#ifdef __NVCC__
 #define DEVICE __device__
 #else
 #define DEVICE
@@ -27,7 +27,7 @@ namespace detail
 //! Parameters of double well bond potential
 struct BondParametersDoubleWell : public BondParameters
     {
-#ifndef __HIPCC__
+#ifndef __NVCC__
     BondParametersDoubleWell() : r_1(0), r_diff(1.0), U_1(0), U_tilt(0) { }
 
     BondParametersDoubleWell(pybind11::dict v)
@@ -112,7 +112,7 @@ class BondEvaluatorDoubleWell : public BondEvaluator
         return true;
         }
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
     static std::string getName()
         {
         return std::string("DoubleWell");

@@ -5,20 +5,20 @@
 #ifndef AZPLUGINS_PAIR_EVALUATOR_H_
 #define AZPLUGINS_PAIR_EVALUATOR_H_
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
 #include <pybind11/pybind11.h>
 #include <string>
-#endif // __HIPCC__
+#endif // __NVCC__
 
 #include "hoomd/HOOMDMath.h"
 
-#ifdef __HIPCC__
+#ifdef __NVCC__
 #define DEVICE __device__
 #define HOSTDEVICE __host__ __device__
 #else
 #define DEVICE
 #define HOSTDEVICE
-#endif // __HIPCC__
+#endif // __NVCC__
 
 namespace hoomd
     {
@@ -38,7 +38,7 @@ namespace detail
  */
 struct PairParameters
     {
-#ifndef __HIPCC__
+#ifndef __NVCC__
     PairParameters() { }
 
     PairParameters(pybind11::dict v, bool managed = false) { }
@@ -47,13 +47,13 @@ struct PairParameters
         {
         return pybind11::dict();
         }
-#endif //__HIPCC__
+#endif //__NVCC__
 
     DEVICE void load_shared(char*& ptr, unsigned int& available_bytes) { }
 
     HOSTDEVICE void allocate_shared(char*& ptr, unsigned int& available_bytes) const { }
 
-#ifdef ENABLE_HIP
+#ifdef ENABLE_GPU
     void set_memory_hint() const { }
 #endif
     };
@@ -118,7 +118,7 @@ class PairEvaluator
         return Scalar(0.0);
         }
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
     //! Get the name of this potential
     /*!
      * This method must be overridden by deriving classes.
@@ -132,7 +132,7 @@ class PairEvaluator
         {
         throw std::runtime_error("Shape definition not supported for this pair potential.");
         }
-#endif // __HIPCC__
+#endif // __NVCC__
 
     protected:
     Scalar rsq;    //!< Squared distance between particles

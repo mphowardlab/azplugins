@@ -7,7 +7,7 @@
 
 #include "PairEvaluator.h"
 
-#ifdef __HIPCC__
+#ifdef __NVCC__
 #define DEVICE __device__
 #define HOSTDEVICE __host__ __device__
 #else
@@ -24,7 +24,7 @@ namespace detail
 //! Define the parameter type used by this pair potential evaluator
 struct PairParametersPerturbedLennardJones : public PairParameters
     {
-#ifndef __HIPCC__
+#ifndef __NVCC__
     PairParametersPerturbedLennardJones()
         : sigma_6(0), epsilon_x_4(0), attraction_scale_factor(0), rwcasq(0)
         {
@@ -52,7 +52,7 @@ struct PairParametersPerturbedLennardJones : public PairParameters
         v["attraction_scale_factor"] = attraction_scale_factor;
         return v;
         }
-#endif // __HIPCC__
+#endif // __NVCC__
 
     Scalar sigma_6;                 //!< The coefficient for 1/r^12
     Scalar epsilon_x_4;             //!< The coefficient for 1/r^6
@@ -154,7 +154,7 @@ class PairEvaluatorPerturbedLennardJones : public PairEvaluator
             return false;
         }
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
     //! Return the name of this potential
     static std::string getName()
         {

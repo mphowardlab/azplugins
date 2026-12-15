@@ -16,7 +16,7 @@
 #include "hoomd/HOOMDMath.h"
 #include "hoomd/RandomNumbers.h"
 
-#ifdef __HIPCC__
+#ifdef __NVCC__
 #define DEVICE __device__
 #else
 #define DEVICE
@@ -31,7 +31,7 @@ namespace detail
 
 struct PairParametersDPDGeneralWeight : public PairParameters
     {
-#ifndef __HIPCC__
+#ifndef __NVCC__
     PairParametersDPDGeneralWeight() : A(0), gamma(0), s(0) { }
 
     PairParametersDPDGeneralWeight(pybind11::dict v, bool managed = false)
@@ -49,7 +49,7 @@ struct PairParametersDPDGeneralWeight : public PairParameters
         v["s"] = s;
         return v;
         }
-#endif // __HIPCC__
+#endif // __NVCC__
 
     Scalar A;
     Scalar gamma;
@@ -185,8 +185,6 @@ class DPDPairEvaluatorGeneralWeight : public PairEvaluator
     //! Evaluate the force and energy using the thermostat
     /*!
      * \param force_divr Output parameter to write the computed force divided by r.
-     * \param force_divr_cons Output parameter to write the computed conservative force divided by
-     r.
      * \param pair_eng Output parameter to write the computed pair energy
      * \param energy_shift Ignored. DPD always goes to 0 at the cutoff.
      *
@@ -195,10 +193,7 @@ class DPDPairEvaluatorGeneralWeight : public PairEvaluator
      *
      * \return True if they are evaluated or false if they are not because we are beyond the cuttoff
      */
-    DEVICE bool evalForceEnergyThermo(Scalar& force_divr,
-                                      Scalar& force_divr_cons,
-                                      Scalar& pair_eng,
-                                      bool energy_shift)
+    DEVICE bool evalForceEnergyThermo(Scalar& force_divr, Scalar& pair_eng, bool energy_shift)
         {
         // compute the force divided by r in force_divr
         if (rsq < rcutsq)
@@ -234,9 +229,6 @@ class DPDPairEvaluatorGeneralWeight : public PairEvaluator
 
             // conservative dpd
             force_divr = A * (rinv - rcutinv);
-
-            //  conservative force only
-            force_divr_cons = force_divr;
 
             //  Drag Term
             const Scalar wR = fast::pow(Scalar(1.) - r * rcutinv, Scalar(0.5) * s) * rinv;

@@ -7,7 +7,7 @@
 
 #include "PairEvaluator.h"
 
-#ifdef __HIPCC__
+#ifdef __NVCC__
 #define DEVICE __device__
 #else
 #define DEVICE
@@ -22,7 +22,7 @@ namespace detail
 
 struct PairParametersColloid : public PairParameters
     {
-#ifndef __HIPCC__
+#ifndef __NVCC__
     PairParametersColloid() : A(0), a_1(0), a_2(0), sigma_3(0) { }
 
     PairParametersColloid(pybind11::dict v, bool managed = false)
@@ -43,7 +43,7 @@ struct PairParametersColloid : public PairParameters
         v["sigma"] = std::cbrt(sigma_3);
         return v;
         }
-#endif // __HIPCC__
+#endif // __NVCC__
 
     Scalar A;       //!< Hamaker constant
     Scalar a_1;     //!< particle 1 radius
@@ -268,7 +268,7 @@ class PairEvaluatorColloid : public PairEvaluator
             return false;
         }
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
     //! Get the name of this potential
     /*! \returns The potential name. Must be short and all lowercase, as this is the name energies
        will be logged as via analyze.log.

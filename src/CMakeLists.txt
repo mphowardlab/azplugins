@@ -9,7 +9,7 @@ set(_${COMPONENT_NAME}_sources
     ParabolicFlow.cc
     VelocityCompute.cc
     )
-if (ENABLE_HIP)
+if (ENABLE_GPU)
     list(APPEND _${COMPONENT_NAME}_sources
     export_ImagePotentialBondHarmonicGPU.cc
     VelocityComputeGPU.cc
@@ -72,7 +72,7 @@ foreach(_evaluator ${_bond_evaluators})
                    @ONLY)
     set(_${COMPONENT_NAME}_sources ${_${COMPONENT_NAME}_sources} export_PotentialBond${_evaluator}.cc)
 
-    if (ENABLE_HIP)
+    if (ENABLE_GPU)
         configure_file(export_PotentialBondGPU.cc.inc
                        export_PotentialBond${_evaluator}GPU.cc
                        @ONLY)
@@ -91,7 +91,7 @@ foreach(_evaluator ${_pair_evaluators})
                    @ONLY)
     set(_${COMPONENT_NAME}_sources ${_${COMPONENT_NAME}_sources} export_PotentialPair${_evaluator}.cc)
 
-    if (ENABLE_HIP)
+    if (ENABLE_GPU)
         configure_file(export_PotentialPairGPU.cc.inc
                        export_PotentialPair${_evaluator}GPU.cc
                        @ONLY)
@@ -110,7 +110,7 @@ foreach(_evaluator ${_wall_evaluators})
                    @ONLY)
     set(_${COMPONENT_NAME}_sources ${_${COMPONENT_NAME}_sources} export_PotentialExternalWall${_evaluator}.cc)
 
-    if (ENABLE_HIP)
+    if (ENABLE_GPU)
         configure_file(export_PotentialExternalWallGPU.cc.inc
                        export_PotentialExternalWall${_evaluator}GPU.cc
                        @ONLY)
@@ -129,7 +129,7 @@ foreach(_evaluator ${_dpd_evaluators})
                    @ONLY)
     set(_${COMPONENT_NAME}_sources ${_${COMPONENT_NAME}_sources}  export_PotentialPairDPDThermo${_evaluator}.cc)
 
-    if (ENABLE_HIP)
+    if (ENABLE_GPU)
         configure_file(export_PotentialPairDPDThermoGPU.cc.inc
                        export_PotentialPairDPDThermo${_evaluator}GPU.cc
                        @ONLY)
@@ -148,7 +148,7 @@ foreach(_evaluator ${_aniso_pair_evaluators})
                    @ONLY)
     set(_${COMPONENT_NAME}_sources ${_${COMPONENT_NAME}_sources} export_AnisoPotentialPair${_evaluator}.cc)
 
-    if (ENABLE_HIP)
+    if (ENABLE_GPU)
         configure_file(export_AnisoPotentialPairGPU.cc.inc
                        export_AnisoPotentialPair${_evaluator}GPU.cc
                        @ONLY)
@@ -172,7 +172,7 @@ foreach(_geometry ${_binning_geometries})
                    @ONLY)
     set(_${COMPONENT_NAME}_sources ${_${COMPONENT_NAME}_sources} export_${_geometry}VelocityFieldCompute.cc)
 
-    if (ENABLE_HIP)
+    if (ENABLE_GPU)
         configure_file(export_VelocityFieldComputeGPU.cc.inc
                        export_${_geometry}VelocityFieldComputeGPU.cc
                        @ONLY)
@@ -195,7 +195,7 @@ foreach(_geometry ${_barrier_geometries})
                    @ONLY)
     set(_${COMPONENT_NAME}_sources ${_${COMPONENT_NAME}_sources} export_${_geometry}HarmonicBarrier.cc)
 
-    if (ENABLE_HIP)
+    if (ENABLE_GPU)
         configure_file(export_HarmonicBarrierGPU.cc.inc
                        export_${_geometry}HarmonicBarrierGPU.cc
                        @ONLY)
@@ -208,10 +208,9 @@ foreach(_geometry ${_barrier_geometries})
 endforeach()
 
 
-if (ENABLE_HIP)
+if (ENABLE_GPU)
 set(_cuda_sources ${_${COMPONENT_NAME}_cu_sources})
-set_source_files_properties(${_${COMPONENT_NAME}_cu_sources} PROPERTIES LANGUAGE ${HOOMD_DEVICE_LANGUAGE})
-endif (ENABLE_HIP)
+endif (ENABLE_GPU)
 
 hoomd_add_module(_${COMPONENT_NAME} SHARED ${_${COMPONENT_NAME}_sources} ${_cuda_sources} NO_EXTRAS)
 # Alias into the HOOMD namespace so that external and symlinked components both work.

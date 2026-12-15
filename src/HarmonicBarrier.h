@@ -5,7 +5,7 @@
 #ifndef AZPLUGINS_HARMONIC_BARRIER_H_
 #define AZPLUGINS_HARMONIC_BARRIER_H_
 
-#ifdef __HIPCC__
+#ifdef __NVCC__
 #error This header cannot be compiled by nvcc
 #endif
 

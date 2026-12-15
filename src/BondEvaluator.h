@@ -5,18 +5,18 @@
 #ifndef AZPLUGINS_BOND_EVALUATOR_H_
 #define AZPLUGINS_BOND_EVALUATOR_H_
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
 #include <pybind11/pybind11.h>
 #include <string>
-#endif // __HIPCC__
+#endif // __NVCC__
 
 #include "hoomd/HOOMDMath.h"
 
-#ifdef __HIPCC__
+#ifdef __NVCC__
 #define DEVICE __device__
 #else
 #define DEVICE
-#endif // __HIPCC__
+#endif // __NVCC__
 
 namespace hoomd
     {
@@ -36,7 +36,7 @@ namespace detail
  */
 struct BondParameters
     {
-#ifndef __HIPCC__
+#ifndef __NVCC__
     BondParameters() { }
 
     BondParameters(pybind11::dict v) { }
@@ -45,7 +45,7 @@ struct BondParameters
         {
         return pybind11::dict();
         }
-#endif //__HIPCC__
+#endif //__NVCC__
     };
 
 //! Base class for bond potential evaluator
@@ -86,7 +86,7 @@ class BondEvaluator
         return false;
         }
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
     //! Get the name of this potential
     /*!
      * This method must be overridden by deriving classes.
@@ -95,7 +95,7 @@ class BondEvaluator
         {
         throw std::runtime_error("Name not defined for this pair potential.");
         }
-#endif // __HIPCC__
+#endif // __NVCC__
 
     protected:
     Scalar rsq; //!< Squared distance between particles

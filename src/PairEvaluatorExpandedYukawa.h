@@ -7,7 +7,7 @@
 
 #include "PairEvaluator.h"
 
-#ifdef __HIPCC__
+#ifdef __NVCC__
 #define DEVICE __device__
 #else
 #define DEVICE
@@ -22,7 +22,7 @@ namespace detail
 
 struct PairParametersExpandedYukawa : public PairParameters
     {
-#ifndef __HIPCC__
+#ifndef __NVCC__
     PairParametersExpandedYukawa() : epsilon(0), kappa(0), delta(0) { }
 
     PairParametersExpandedYukawa(pybind11::dict v, bool managed = false)
@@ -40,7 +40,7 @@ struct PairParametersExpandedYukawa : public PairParameters
         v["delta"] = delta;
         return v;
         }
-#endif // __HIPCC__
+#endif // __NVCC__
 
     Scalar epsilon; //!< energy parameter [energy]
     Scalar kappa;   //!< scaling parameter [length]^-1
@@ -114,7 +114,7 @@ class PairEvaluatorExpandedYukawa : public PairEvaluator
             return false;
         }
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
     //! Return the name of this potential
     static std::string getName()
         {
