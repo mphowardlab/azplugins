@@ -5,15 +5,15 @@
 #ifndef AZPLUGINS_ANISO_PAIR_EVALUATOR_TWO_PATCH_MORSE_H_
 #define AZPLUGINS_ANISO_PAIR_EVALUATOR_TWO_PATCH_MORSE_H_
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
 #include <string>
-#endif // __HIPCC__
+#endif // __NVCC__
 
 #include "AnisoPairEvaluator.h"
 
 #include "hoomd/VectorMath.h"
 
-#ifdef __HIPCC__
+#ifdef __NVCC__
 #define DEVICE __device__
 #define HOSTDEVICE __host__ __device__
 #else
@@ -31,7 +31,7 @@ namespace detail
 //! Two-patch Morse parameters
 struct AnisoPairParametersTwoPatchMorse : public AnisoPairParameters
     {
-#ifndef __HIPCC__
+#ifndef __NVCC__
     AnisoPairParametersTwoPatchMorse()
         : M_d(0), M_rinv(1.0), r_eq(0), omega(0), alpha(0), repulsion(false)
         {
@@ -58,7 +58,7 @@ struct AnisoPairParametersTwoPatchMorse : public AnisoPairParameters
         v["repulsion"] = repulsion;
         return v;
         }
-#endif // __HIPCC__
+#endif // __NVCC__
 
     Scalar M_d;     //<! Controls the well depth
     Scalar M_rinv;  //<! Controls the well steepness
@@ -215,7 +215,7 @@ class AnisoPairEvaluatorTwoPatchMorse : public AnisoPairEvaluator
         return true;
         }
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
     static std::string getName()
         {
         return std::string("TwoPatchMorse");

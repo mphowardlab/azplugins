@@ -9,7 +9,7 @@
 #ifndef AZPLUGINS_IMAGE_POTENTIAL_BOND_GPU_H_
 #define AZPLUGINS_IMAGE_POTENTIAL_BOND_GPU_H_
 
-#ifdef ENABLE_HIP
+#ifdef ENABLE_GPU
 
 #include "ImagePotentialBondGPU.cuh"
 #include "hoomd/Autotuner.h"
@@ -20,7 +20,7 @@
     \note This header cannot be compiled by nvcc
 */
 
-#ifdef __HIPCC__
+#ifdef __NVCC__
 #error This header cannot be compiled by nvcc
 #endif
 
@@ -168,5 +168,5 @@ template<class T> void export_ImagePotentialBondGPU(pybind11::module& m, const s
     } // end namespace azplugins
     } // end namespace hoomd
 
-#endif // ENABLE_HIP
+#endif // ENABLE_GPU
 #endif // AZPLUGINS_IMAGE_POTENTIAL_BOND_GPU_H_

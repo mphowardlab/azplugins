@@ -18,7 +18,7 @@ namespace md
     {
 namespace kernel
     {
-template __attribute__((visibility("default"))) hipError_t
+template __attribute__((visibility("default"))) cudaError_t
 gpu_compute_dpd_forces<hoomd::azplugins::detail::EVALUATOR_CLASS>(
     const dpd_pair_args_t& pair_args,
     const hoomd::azplugins::detail::EVALUATOR_CLASS::param_type* d_params);

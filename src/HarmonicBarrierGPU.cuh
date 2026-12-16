@@ -28,7 +28,7 @@ cudaError_t compute_harmonic_barrier(Scalar4* d_force,
                                      const unsigned int ntypes,
                                      const unsigned int block_size);
 
-#ifdef __HIPCC__
+#ifdef __NVCC__
 namespace kernel
     {
 
@@ -131,7 +131,7 @@ cudaError_t compute_harmonic_barrier(Scalar4* d_force,
     return cudaSuccess;
     }
 
-#endif // __HIPCC__
+#endif // __NVCC__
 
     } // end namespace gpu
     } // end namespace azplugins

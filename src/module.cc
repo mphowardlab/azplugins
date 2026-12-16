@@ -82,7 +82,7 @@ void export_PotentialPairDPDThermoGeneralWeight(pybind11::module&);
 void export_PotentialExternalWallColloid(pybind11::module&);
 void export_PotentialExternalWallLJ93(pybind11::module&);
 
-#ifdef ENABLE_HIP
+#ifdef ENABLE_GPU
 // bond
 void export_ImagePotentialBondHarmonicGPU(pybind11::module&);
 void export_PotentialBondDoubleWellGPU(pybind11::module&);
@@ -112,7 +112,7 @@ void export_PotentialPairDPDThermoGeneralWeightGPU(pybind11::module&);
 void export_PotentialExternalWallColloidGPU(pybind11::module&);
 void export_PotentialExternalWallLJ93GPU(pybind11::module&);
 
-#endif // ENABLE_HIP
+#endif // ENABLE_GPU
 
     } // namespace detail
     } // namespace azplugins
@@ -156,7 +156,7 @@ PYBIND11_MODULE(_azplugins, m)
     export_PotentialExternalWallColloid(m);
     export_PotentialExternalWallLJ93(m);
 
-#ifdef ENABLE_HIP
+#ifdef ENABLE_GPU
     // bond
     export_ImagePotentialBondHarmonicGPU(m);
     export_PotentialBondDoubleWellGPU(m);
@@ -186,5 +186,5 @@ PYBIND11_MODULE(_azplugins, m)
     export_PotentialExternalWallColloidGPU(m);
     export_PotentialExternalWallLJ93GPU(m);
 
-#endif // ENABLE_HIP
+#endif // ENABLE_GPU
     }

@@ -7,7 +7,7 @@
 
 #include "PairEvaluator.h"
 
-#ifdef __HIPCC__
+#ifdef __NVCC__
 #define DEVICE __device__
 #else
 #define DEVICE
@@ -22,7 +22,7 @@ namespace detail
 
 struct PairParametersHertz : public PairParameters
     {
-#ifndef __HIPCC__
+#ifndef __NVCC__
     PairParametersHertz() : epsilon(0) { }
 
     PairParametersHertz(pybind11::dict v, bool managed = false)
@@ -36,7 +36,7 @@ struct PairParametersHertz : public PairParameters
         v["epsilon"] = epsilon;
         return v;
         }
-#endif // __HIPCC__
+#endif // __NVCC__
 
     Scalar epsilon;
     }
@@ -109,7 +109,7 @@ class PairEvaluatorHertz : public PairEvaluator
             }
         }
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
     //! Return the name of this potential
     static std::string getName()
         {

@@ -16,7 +16,7 @@ namespace azplugins
 namespace gpu
     {
 // Template instantiation with updated function name
-template __attribute__((visibility("default"))) hipError_t
+template __attribute__((visibility("default"))) cudaError_t
 compute_bond_forces<hoomd::md::EvaluatorBondHarmonic, 2>(
     const bond_args_t<2>& bond_args,
     const hoomd::md::EvaluatorBondHarmonic::param_type* d_params,

@@ -5,14 +5,14 @@
 #ifndef AZPLUGINS_ANISO_PAIR_EVALUATOR_H_
 #define AZPLUGINS_ANISO_PAIR_EVALUATOR_H_
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
 #include <pybind11/pybind11.h>
 #include <string>
-#endif // __HIPCC__
+#endif // __NVCC__
 
 #include "hoomd/HOOMDMath.h"
 
-#ifdef __HIPCC__
+#ifdef __NVCC__
 #define DEVICE __device__
 #define HOSTDEVICE __host__ __device__
 #else
@@ -38,7 +38,7 @@ namespace detail
  */
 struct AnisoPairParameters
     {
-#ifndef __HIPCC__
+#ifndef __NVCC__
     AnisoPairParameters() { }
 
     AnisoPairParameters(pybind11::dict v, bool managed = false) { }
@@ -47,13 +47,13 @@ struct AnisoPairParameters
         {
         return pybind11::dict();
         }
-#endif // __HIPCC__
+#endif // __NVCC__
 
     DEVICE void load_shared(char*& ptr, unsigned int& available_bytes) { }
 
     HOSTDEVICE void allocate_shared(char*& ptr, unsigned int& available_bytes) const { }
 
-#ifdef ENABLE_HIP
+#ifdef ENABLE_GPU
     void set_memory_hint() const { }
 #endif
     };
@@ -64,7 +64,7 @@ struct AnisoPairParameters
  */
 struct AnisoPairShapeParameters
     {
-#ifndef __HIPCC__
+#ifndef __NVCC__
     AnisoPairShapeParameters() { }
 
     AnisoPairShapeParameters(pybind11::object shape_params, bool managed) { }
@@ -73,13 +73,13 @@ struct AnisoPairShapeParameters
         {
         return pybind11::none();
         }
-#endif // __HIPCC__
+#endif // __NVCC__
 
     DEVICE void load_shared(char*& ptr, unsigned int& available_bytes) { }
 
     HOSTDEVICE void allocate_shared(char*& ptr, unsigned int& available_bytes) const { }
 
-#ifdef ENABLE_HIP
+#ifdef ENABLE_GPU
     void set_memory_hint() const { }
 #endif
     };
@@ -190,7 +190,7 @@ class AnisoPairEvaluator
         return Scalar(0.0);
         }
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
     static std::string getName()
         {
         throw std::runtime_error("Name not defined for this pair potential.");
@@ -205,7 +205,7 @@ class AnisoPairEvaluator
         {
         throw std::runtime_error("Shape definition not supported for this pair potential.");
         }
-#endif // __HIPCC__
+#endif // __NVCC__
 
     protected:
     Scalar3 dr;     //!< Stored dr from the constructor

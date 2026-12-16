@@ -5,13 +5,13 @@
 #ifndef AZPLUGINS_BOND_EVALUATOR_QUARTIC_H_
 #define AZPLUGINS_BOND_EVALUATOR_QUARTIC_H_
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
 #include <string>
 #endif
 
 #include "BondEvaluator.h"
 
-#ifdef __HIPCC__
+#ifdef __NVCC__
 #define DEVICE __device__
 #else
 #define DEVICE
@@ -27,7 +27,7 @@ namespace detail
 //! Parameters of quartic bond potential
 struct BondParametersQuartic : public BondParameters
     {
-#ifndef __HIPCC__
+#ifndef __NVCC__
     BondParametersQuartic()
         : k(0), r_0(0), b_1(0), b_2(0), U_0(0), sigma_6(0), epsilon_x_4(0), delta(0)
         {
@@ -199,7 +199,7 @@ class BondEvaluatorQuartic : public BondEvaluator
         return true;
         }
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
     static std::string getName()
         {
         return std::string("Quartic");

@@ -12,7 +12,7 @@
 
 #include "PairEvaluator.h"
 
-#ifdef __HIPCC__
+#ifdef __NVCC__
 #define DEVICE __device__
 #else
 #define DEVICE
@@ -27,7 +27,7 @@ namespace detail
 //! Define the parameter type used by this wall potential evaluator
 struct WallParametersLJ93 : public PairParameters
     {
-#ifndef __HIPCC__
+#ifndef __NVCC__
     WallParametersLJ93() : sigma_3(0), A(0) { }
 
     WallParametersLJ93(pybind11::dict v, bool managed = false)
@@ -45,7 +45,7 @@ struct WallParametersLJ93 : public PairParameters
         v["A"] = A;
         return v;
         }
-#endif // __HIPCC__
+#endif // __NVCC__
 
     Scalar sigma_3; //!< Lennard-Jones sigma
     Scalar A;       //!< Hamaker constant
@@ -138,7 +138,7 @@ class WallEvaluatorLJ93 : public PairEvaluator
             return false;
         }
 
-#ifndef __HIPCC__
+#ifndef __NVCC__
     //! Return the name of this potential
     static std::string getName()
         {

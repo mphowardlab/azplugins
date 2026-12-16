@@ -6,11 +6,11 @@
 // Copyright (c) 2009-2025 The Regents of the University of Michigan.
 // Part of HOOMD-blue, released under the BSD 3-Clause License.
 
-#include "hip/hip_runtime.h"
 #include "hoomd/HOOMDMath.h"
 #include "hoomd/Index1D.h"
 #include "hoomd/ParticleData.cuh"
 #include "hoomd/TextureTools.h"
+#include <cuda_runtime.h>
 
 #include "hoomd/BondedGroupData.cuh"
 
@@ -48,7 +48,7 @@ template<int group_size> struct bond_args_t
                 const unsigned int* _d_gpu_n_bonds,
                 const unsigned int _n_bond_types,
                 const unsigned int _block_size,
-                const hipDeviceProp_t& _devprop)
+                const cudaDeviceProp& _devprop)
         : d_force(_d_force), d_virial(_d_virial), virial_pitch(_virial_pitch), N(_N), n_max(_n_max),
           d_pos(_d_pos), d_charge(_d_charge), d_images(_d_images), box(_box),
           d_gpu_bondlist(_d_gpu_bondlist), gpu_table_indexer(_gpu_table_indexer),
@@ -71,10 +71,10 @@ template<int group_size> struct bond_args_t
     const unsigned int* d_gpu_n_bonds; //!< List of number of bonds stored on the GPU
     const unsigned int n_bond_types;   //!< Number of bond types in the simulation
     const unsigned int block_size;     //!< Block size to execute
-    const hipDeviceProp_t& devprop;    //!< CUDA device properties
+    const cudaDeviceProp& devprop;     //!< CUDA device properties
     };
 
-#ifdef __HIPCC__
+#ifdef __NVCC__
 
 namespace kernel
     {
@@ -264,7 +264,7 @@ __global__ void compute_bond_forces(Scalar4* d_force,
     This is just a driver function for gpu_compute_bond_forces_kernel(), see it for details.
 */
 template<class evaluator, int group_size>
-__attribute__((visibility("default"))) hipError_t
+__attribute__((visibility("default"))) cudaError_t
 compute_bond_forces(const bond_args_t<group_size>& bond_args,
                     const typename evaluator::param_type* d_params,
                     unsigned int* d_flags)
@@ -276,8 +276,8 @@ compute_bond_forces(const bond_args_t<group_size>& bond_args,
     assert(bond_args.block_size != 0);
 
     unsigned int max_block_size;
-    hipFuncAttributes attr;
-    hipFuncGetAttributes(
+    cudaFuncAttributes attr;
+    cudaFuncGetAttributes(
         &attr,
         reinterpret_cast<const void*>(
             &azplugins::gpu::kernel::compute_bond_forces<evaluator, group_size, true>));
@@ -302,61 +302,51 @@ compute_bond_forces(const bond_args_t<group_size>& bond_args,
     // run the kernel
     if (enable_shared_cache)
         {
-        hipLaunchKernelGGL(
-            (azplugins::gpu::kernel::compute_bond_forces<evaluator, group_size, true>),
-            grid,
-            threads,
-            shared_bytes,
-            0,
-            bond_args.d_force,
-            bond_args.d_virial,
-            bond_args.virial_pitch,
-            bond_args.N,
-            bond_args.d_pos,
-            bond_args.d_charge,
-            bond_args.d_images,
-            bond_args.box,
-            bond_args.d_gpu_bondlist,
-            bond_args.gpu_table_indexer,
-            bond_args.d_gpu_bond_pos,
-            bond_args.d_gpu_n_bonds,
-            bond_args.n_bond_types,
-            d_params,
-            d_flags);
+        azplugins::gpu::kernel::compute_bond_forces<evaluator, group_size, true>
+            <<<grid, threads, shared_bytes>>>(bond_args.d_force,
+                                              bond_args.d_virial,
+                                              bond_args.virial_pitch,
+                                              bond_args.N,
+                                              bond_args.d_pos,
+                                              bond_args.d_charge,
+                                              bond_args.d_images,
+                                              bond_args.box,
+                                              bond_args.d_gpu_bondlist,
+                                              bond_args.gpu_table_indexer,
+                                              bond_args.d_gpu_bond_pos,
+                                              bond_args.d_gpu_n_bonds,
+                                              bond_args.n_bond_types,
+                                              d_params,
+                                              d_flags);
         }
     else
         {
-        hipLaunchKernelGGL(
-            (azplugins::gpu::kernel::compute_bond_forces<evaluator, group_size, false>),
-            grid,
-            threads,
-            shared_bytes,
-            0,
-            bond_args.d_force,
-            bond_args.d_virial,
-            bond_args.virial_pitch,
-            bond_args.N,
-            bond_args.d_pos,
-            bond_args.d_charge,
-            bond_args.d_images,
-            bond_args.box,
-            bond_args.d_gpu_bondlist,
-            bond_args.gpu_table_indexer,
-            bond_args.d_gpu_bond_pos,
-            bond_args.d_gpu_n_bonds,
-            bond_args.n_bond_types,
-            d_params,
-            d_flags);
+        azplugins::gpu::kernel::compute_bond_forces<evaluator, group_size, false>
+            <<<grid, threads, shared_bytes>>>(bond_args.d_force,
+                                              bond_args.d_virial,
+                                              bond_args.virial_pitch,
+                                              bond_args.N,
+                                              bond_args.d_pos,
+                                              bond_args.d_charge,
+                                              bond_args.d_images,
+                                              bond_args.box,
+                                              bond_args.d_gpu_bondlist,
+                                              bond_args.gpu_table_indexer,
+                                              bond_args.d_gpu_bond_pos,
+                                              bond_args.d_gpu_n_bonds,
+                                              bond_args.n_bond_types,
+                                              d_params,
+                                              d_flags);
         }
 
-    return hipSuccess;
+    return cudaSuccess;
     }
 #else
 template<class evaluator, int group_size>
 __attribute__((visibility("default")))
-hipError_t compute_bond_forces(const bond_args_t<group_size>& bond_args,
-                               const typename evaluator::param_type* d_params,
-                               unsigned int* d_flags);
+cudaError_t compute_bond_forces(const bond_args_t<group_size>& bond_args,
+                                const typename evaluator::param_type* d_params,
+                                unsigned int* d_flags);
 #endif
 
     } // end namespace gpu
