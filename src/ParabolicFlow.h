@@ -16,7 +16,7 @@
 
 #include "hoomd/HOOMDMath.h"
 
-#ifndef __NVCC__
+#ifdef __NVCC__
 #define HOSTDEVICE __host__ __device__
 #else
 #define HOSTDEVICE
